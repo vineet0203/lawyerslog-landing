@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LawyersLog | Your Case, Our Commitment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500&family=Poppins:wght@400;500&family=Rubik:wght@400;500&family=Open+Sans:wght@400&family=Catamaran:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & TOKENS ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --red:       #CD0715;
+      --blue:      #485AFF;
+      --peach:     #FFF2EB;
+      --navy:      #081A2F;
+      --footer-bg: #131E1F;
+      --black:     #171717;
+      --grey5:     #656565;
+      --grey4:     #979797;
+      --white:     #FFFFFF;
+      --card-bg:   #FCFCFC;
+      --shadow:    0 24px 33px 4px rgba(0,0,0,.06);
+      --radius-card: 10px;
+      --header-h:  87px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: min(100% - 40px, 1280px);
+      margin-inline: auto;
+    }
+
+    /* ─── HEADER ──────────────────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--header-h);
+      background: var(--white);
+      border-bottom: 0.5px solid var(--grey4);
+      z-index: 1000;
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(100% - 32px, 1380px);
+      margin-inline: auto;
+    }
+
+    /* brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 45px;
+      height: 41px;
+      background: linear-gradient(145deg,#1c2128,#0d1117);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: .03em;
+    }
+
+    /* nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 52px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .main-nav a {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--black);
+      position: relative;
+      transition: color .2s;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover { color: var(--blue); font-weight: 600; }
+
+    .main-nav a.active::after {
+      content: '';
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--blue);
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* header buttons */
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 20px;
+      height: 47px;
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-red  { background: var(--red);   color: var(--white); border: 1px solid var(--red); }
+    .btn-outline { background: var(--white); color: var(--black); border: 1px solid var(--black); }
+    .btn-outline-red { background: var(--white); color: var(--black); border: 1px solid var(--red); }
+    .btn-ghost { background: var(--white); color: var(--black); border: 1px solid transparent; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 30px;
+      padding: 4px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* mobile menu */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey4);
+      padding: 20px 24px 24px;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--black);
+      padding: 4px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav-btns { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+    .mobile-nav-btns .btn { flex: 1; min-width: 120px; font-size: 14px; }
+
+    /* ─── HERO ────────────────────────────────────────────────────── */
+    main { padding-top: var(--header-h); }
+
+    .hero-wrap {
+      width: min(100% - 32px, 1280px);
+      margin: 20px auto 0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    /* top peach band */
+    .hero-top {
+      background: var(--peach);
+      padding: 36px 40px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 164px;
+    }
+
+    .hero-text { max-width: 651px; }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 16px;
+      color: var(--grey5);
+      line-height: 1.5;
+    }
+
+    /* illustration */
+    .hero-illo {
+      flex-shrink: 0;
+      width: 270px;
+      height: 149px;
+      position: relative;
+    }
+
+    /* SVG city scene */
+    .hero-illo svg { width: 100%; height: 100%; }
+
+    /* red bottom band */
+    .hero-bottom {
+      background: var(--red);
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* steps */
+    .steps {
+      display: flex;
+      align-items: flex-start;
+      width: min(100%, 1060px);
+    }
+
+    .step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,.35);
+    }
+    .step:first-child .step-line.left,
+    .step:last-child  .step-line.right { visibility: hidden; }
+
+    .step-badge {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 1px 2px rgba(0,0,0,.08);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .step-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.4;
+      padding: 0 4px;
+    }
+
+    /* CTA row */
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-hero-outline {
+      height: 47px;
+      padding: 0 28px;
+      background: var(--white);
+      border: 1px solid var(--red);
+      color: var(--black);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-hero-outline:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+
+    .btn-hero-ghost {
+      height: 47px;
+      padding: 0 28px;
+      background: var(--white);
+      color: var(--black);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-hero-ghost:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+
+    /* ─── HOW IT WORKS ────────────────────────────────────────────── */
+    .how-section {
+      padding: 64px 0 72px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 700;
+      color: #2D2F30;
+      letter-spacing: .3px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin-top: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      color: #8B8C8C;
+      letter-spacing: .5px;
+    }
+
+    .cards-row {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .how-card {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      text-align: left;
+      min-height: 268px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .how-card:hover { transform: translateY(-6px); box-shadow: 0 32px 48px rgba(0,0,0,.1); }
+
+    .how-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .how-icon svg { width: 30px; height: 30px; }
+
+    .how-icon-1 { background: #FFF2EB; color: var(--red); }
+    .how-icon-2 { background: #FFF2EB; color: var(--red); }
+    .how-icon-3 { background: #FFF2EB; color: var(--red); }
+
+    .how-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #363940;
+      line-height: 1.15;
+    }
+
+    .how-desc {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #8B8C8C;
+    }
+
+    .dash-connector {
+      width: 90px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .dash-connector::after {
+      content: '';
+      display: block;
+      width: 100%;
+      border-top: 2.5px dashed var(--red);
+    }
+
+    /* ─── PRACTICE AREA ───────────────────────────────────────────── */
+    .practice-section {
+      background: var(--navy);
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* arc pattern */
+    .practice-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .1;
+      background-image:
+        radial-gradient(circle at 108% 50%,transparent 160px,rgba(255,255,255,1) 161px,transparent 162px),
+        radial-gradient(circle at 108% 50%,transparent 220px,rgba(255,255,255,1) 221px,transparent 222px),
+        radial-gradient(circle at 108% 50%,transparent 280px,rgba(255,255,255,1) 281px,transparent 282px),
+        radial-gradient(circle at 108% 50%,transparent 340px,rgba(255,255,255,1) 341px,transparent 342px),
+        radial-gradient(circle at -8% 50%, transparent 160px,rgba(255,255,255,1) 161px,transparent 162px),
+        radial-gradient(circle at -8% 50%, transparent 220px,rgba(255,255,255,1) 221px,transparent 222px),
+        radial-gradient(circle at -8% 50%, transparent 280px,rgba(255,255,255,1) 281px,transparent 282px);
+      pointer-events: none;
+    }
+
+    .practice-section .section-title,
+    .practice-section .section-sub { color: var(--white); }
+
+    .practice-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+
+    .practice-card {
+      background: var(--white);
+      border-radius: 17px;
+      height: 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+    .practice-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,.18); }
+
+    .pc-icon { color: var(--red); display: grid; place-items: center; }
+    .pc-icon svg { width: 36px; height: 36px; fill: currentColor; }
+
+    .practice-card p {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.25;
+    }
+
+    /* ─── SECURITY BANNER ─────────────────────────────────────────── */
+    .security-section {
+      background: var(--red);
+      padding: 0;
+    }
+
+    .security-inner {
+      min-height: 163px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 20px 0;
+    }
+
+    .sec-left { display: flex; align-items: center; gap: 20px; }
+
+    .lock-wrap {
+      position: relative;
+      width: 110px; height: 110px;
+      flex-shrink: 0;
+    }
+    .lock-wrap .r1 {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+    }
+    .lock-wrap .r2 {
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+    }
+    .lock-wrap .r3 {
+      position: absolute;
+      inset: 15px;
+      border-radius: 50%;
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      color: var(--red);
+    }
+
+    .sec-text h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .sec-text p {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--white);
+      opacity: .92;
+      line-height: 1.5;
+      max-width: 460px;
+    }
+
+    .sec-stats { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+
+    .stat-item { text-align: center; padding: 0 24px; }
+    .stat-item .num {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-item .lbl {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--white);
+      opacity: .88;
+    }
+
+    .stat-sep {
+      width: 1px;
+      height: 56px;
+      background: rgba(255,255,255,.4);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--footer-bg);
+      padding: 52px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+    }
+
+    .f-brand-name {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+
+    .f-brand-desc {
+      font-family: 'Catamaran', sans-serif;
+      font-size: 15px;
+      color: #B2BBC2;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .socials { display: flex; gap: 10px; }
+
+    .social-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #394858;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      transition: background .2s, transform .15s;
+    }
+    .social-btn:hover { background: var(--red); transform: scale(1.1); }
+    .social-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .f-col h4 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .f-col ul li {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 15px;
+      color: #C8DFE1;
+      line-height: 2.1;
+      cursor: pointer;
+      transition: color .15s;
+    }
+    .f-col ul li:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 15px;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* ─── MODAL ───────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      width: 330px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 25px 26px;
+      position: relative;
+      animation: popIn .22s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(.85); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px; right: 14px;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: #555;
+      background: #f2f2f2;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+      transition: background .15s, color .15s;
+    }
+    .modal-close:hover { background: #e0e0e0; color: #000; }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--black);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 70px;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: filter .15s, transform .15s;
+      letter-spacing: .01em;
+    }
+    .modal-btn:hover { transform: translateY(-1px); filter: brightness(.96); }
+    .modal-btn:active { transform: translateY(0); }
+
+    .modal-btn-claimant { background: var(--red); color: var(--white); }
+    .modal-btn-alt      { background: #F0F0F0;    color: var(--black); }
+
+    .coming-tag {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: height .2s, opacity .2s, margin .2s;
+    }
+    .coming-tag.show { height: 16px; opacity: 1; margin-top: -4px; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────────────── */
+
+    /* ≤ 1200px: compact nav */
+    @media (max-width: 1200px) {
+      .main-nav { gap: 32px; }
+      .practice-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ≤ 1024px: collapse nav to hamburger */
+    @media (max-width: 1024px) {
+      .main-nav,
+      .header-actions { display: none !important; }
+      .hamburger { display: flex; }
+
+      .practice-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+
+      .cards-row {
+        flex-direction: column;
+        gap: 28px;
+      }
+      .dash-connector {
+        width: 40px;
+        height: 60px;
+        transform: rotate(90deg);
+      }
+      .how-card { min-height: auto; }
+    }
+
+    /* ≤ 768px */
+    @media (max-width: 768px) {
+      :root { --header-h: 72px; }
+
+      .hero-top {
+        flex-direction: column;
+        padding: 28px 24px 16px;
+      }
+
+      .hero-illo {
+        width: 100%;
+        height: 130px;
+        max-width: 340px;
+      }
+
+      .steps {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 0;
+      }
+
+      .step {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+
+      .step:nth-child(1) .step-line.right,
+      .step:nth-child(2) .step-line.right,
+      .step:nth-child(3) .step-line.left { display: none; }
+
+      .practice-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+      .security-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 28px 0;
+      }
+
+      .sec-stats {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stat-item { padding: 0 16px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+      .hero-title { font-size: 26px; }
+      .hero-sub   { font-size: 15px; }
+    }
+
+    /* ≤ 480px */
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 24px, 100%); }
+
+      .hero-wrap { width: calc(100% - 16px); margin-top: 12px; }
+      .hero-top  { padding: 22px 18px 14px; }
+      .hero-bottom { padding: 22px 14px 26px; }
+
+      .hero-title { font-size: 22px; }
+
+      .step { flex: 0 0 100%; max-width: 100%; }
+      .step-line { display: none; }
+
+      .hero-ctas { flex-direction: column; align-items: center; width: 100%; }
+      .btn-hero-outline,
+      .btn-hero-ghost { width: 100%; max-width: 280px; }
+
+      .how-section { padding: 44px 0 50px; }
+      .how-card { padding: 22px; }
+
+      .practice-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .practice-card  { height: 100px; }
+      .practice-card p { font-size: 13px; }
+
+      .sec-stats { flex-direction: column; gap: 14px; }
+      .stat-sep  { width: 60px; height: 1px; }
+      .stat-item { padding: 0; }
+
+      .section-title { font-size: 26px; }
+      .section-sub   { font-size: 15px; }
+
+      .modal-box { width: min(330px, 100%); }
+    }
+
+    /* scroll fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+
+    <a class="brand" href="#">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <path d="M12 3 3 10h3v9h4v-6h4v6h4v-9h3L12 3Z" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M10 14h4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">LAWYERSLOG</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#home" class="active">Home</a>
+      <a href="#how">About Us</a>
+      <a href="#practice">Practice Area</a>
+      <a href="#footer">Resources</a>
+      <a href="#footer">Contact Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-red"  data-modal>Log In</button>
+      <button class="btn btn-outline" data-modal>Sign Up As</button>
+    </div>
+
+    <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a>
+  <a href="#how">About Us</a>
+  <a href="#practice">Practice Area</a>
+  <a href="#footer">Resources</a>
+  <a href="#footer">Contact Us</a>
+  <div class="mobile-nav-btns">
+    <button class="btn btn-red"    data-modal>Log In</button>
+    <button class="btn btn-outline" data-modal>Sign Up As</button>
+  </div>
+</div>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main id="home">
+
+  <!-- ── HERO ── -->
+  <section>
+    <div class="hero-wrap">
+
+      <!-- top: peach -->
+      <div class="hero-top">
+        <div class="hero-text">
+          <h1 class="hero-title">Your Case, Our Commitment!</h1>
+          <p class="hero-sub">Report your case, connect with top lawyer and get the compensation you deserve.</p>
+        </div>
+
+        <!-- city+car SVG illustration -->
+        <div class="hero-illo" aria-hidden="true">
+          <svg viewBox="0 0 270 149" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- sky -->
+            <rect width="270" height="149" fill="#FFF2EB"/>
+            <!-- buildings back -->
+            <rect x="120" y="30" width="22" height="80" fill="#FFCAAD" rx="2"/>
+            <rect x="144" y="20" width="18" height="90" fill="#FF9A6C" rx="2"/>
+            <rect x="164" y="38" width="20" height="72" fill="#FFCAAD" rx="2"/>
+            <rect x="186" y="14" width="16" height="96" fill="#FF9A6C" rx="2"/>
+            <rect x="204" y="42" width="22" height="68" fill="#FFCAAD" rx="2"/>
+            <rect x="228" y="28" width="18" height="82" fill="#FF9A6C" rx="2"/>
+            <rect x="248" y="50" width="22" height="60" fill="#FFCAAD" rx="2"/>
+            <!-- windows -->
+            <rect x="123" y="38" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="131" y="38" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="123" y="50" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="131" y="50" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="147" y="28" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="155" y="28" width="4" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="147" y="40" width="5" height="6" rx="1" fill="white" opacity=".6"/>
+            <rect x="189" y="22" width="5" height="7" rx="1" fill="white" opacity=".6"/>
+            <rect x="197" y="22" width="4" height="7" rx="1" fill="white" opacity=".6"/>
+            <!-- road -->
+            <rect x="0" y="118" width="270" height="31" fill="#E8E8E8"/>
+            <rect x="0" y="128" width="270" height="4" fill="#D0D0D0"/>
+            <!-- road lines -->
+            <rect x="20"  y="130" width="30" height="2" rx="1" fill="white"/>
+            <rect x="70"  y="130" width="30" height="2" rx="1" fill="white"/>
+            <rect x="120" y="130" width="30" height="2" rx="1" fill="white"/>
+            <rect x="170" y="130" width="30" height="2" rx="1" fill="white"/>
+            <rect x="220" y="130" width="30" height="2" rx="1" fill="white"/>
+            <!-- car body -->
+            <rect x="60" y="100" width="150" height="36" rx="8" fill="#F0F4F8"/>
+            <rect x="60" y="112" width="150" height="24" rx="4" fill="#E2E8F0"/>
+            <!-- car cabin -->
+            <path d="M85 100 Q95 80 135 78 Q175 80 185 100Z" fill="#CBD5E1"/>
+            <!-- windows -->
+            <path d="M92 100 Q98 85 120 83 L120 100Z" fill="#93C5FD" opacity=".7"/>
+            <path d="M130 83 L150 83 Q166 85 168 100 L130 100Z" fill="#93C5FD" opacity=".7"/>
+            <!-- wheels -->
+            <circle cx="95"  cy="136" r="14" fill="#1e293b"/>
+            <circle cx="95"  cy="136" r="8"  fill="#CBD5E1"/>
+            <circle cx="95"  cy="136" r="4"  fill="#94a3b8"/>
+            <circle cx="175" cy="136" r="14" fill="#1e293b"/>
+            <circle cx="175" cy="136" r="8"  fill="#CBD5E1"/>
+            <circle cx="175" cy="136" r="4"  fill="#94a3b8"/>
+            <!-- headlights -->
+            <rect x="200" y="107" width="12" height="8" rx="3" fill="#FDE68A"/>
+            <!-- taillights -->
+            <rect x="58"  y="107" width="10" height="8" rx="3" fill="#FCA5A5"/>
+            <!-- person standing -->
+            <circle cx="230" cy="78" r="10" fill="#FFCAAD"/>
+            <path d="M230 88 L230 115" stroke="#FF9A6C" stroke-width="5" stroke-linecap="round"/>
+            <path d="M220 98 L230 92 L240 98" stroke="#FF9A6C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M225 115 L228 130" stroke="#FF9A6C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M235 115 L232 130" stroke="#FF9A6C" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- bottom: red -->
+      <div class="hero-bottom">
+        <div class="steps" role="list">
+          <div class="step" role="listitem">
+            <div class="step-row">
+              <div class="step-line left"></div>
+              <div class="step-badge">1</div>
+              <div class="step-line right"></div>
+            </div>
+            <p class="step-label">Submit Your Case in Minute</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-row">
+              <div class="step-line left"></div>
+              <div class="step-badge">2</div>
+              <div class="step-line right"></div>
+            </div>
+            <p class="step-label">Verified Lawyers Ready to Help</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-row">
+              <div class="step-line left"></div>
+              <div class="step-badge">3</div>
+              <div class="step-line right"></div>
+            </div>
+            <p class="step-label">Track your Case Anytime</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-row">
+              <div class="step-line left"></div>
+              <div class="step-badge">4</div>
+              <div class="step-line right"></div>
+            </div>
+            <p class="step-label">Secure &amp; Confidential</p>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <button class="btn-hero-outline">Submit Your Case</button>
+          <button class="btn-hero-ghost">How It Works</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-section" id="how">
+    <div class="wrap">
+      <h2 class="section-title fade-up">How It Works</h2>
+      <p class="section-sub fade-up">Three simple steps to get legal help</p>
+
+      <div class="cards-row fade-up">
+
+        <article class="how-card">
+          <div class="how-icon how-icon-1">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 1.5L18.5 9H13V3.5ZM8 13h8v1.5H8V13Zm0-3h5v1.5H8V10Zm0 6h6v1.5H8V16Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="how-title">Submit Your Case</h3>
+            <p class="how-desc">Fill out our simple form and provide case details in just a few minutes.</p>
+          </div>
+        </article>
+
+        <div class="dash-connector" aria-hidden="true"></div>
+
+        <article class="how-card">
+          <div class="how-icon how-icon-2">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="how-title">We Review &amp; Match</h3>
+            <p class="how-desc">We review your case and match you with the best lawyer for your situation.</p>
+          </div>
+        </article>
+
+        <div class="dash-connector" aria-hidden="true"></div>
+
+        <article class="how-card">
+          <div class="how-icon how-icon-3">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm-2 10H6V10h12v2Zm0-4H6V6h12v2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="how-title">Get Legal Help</h3>
+            <p class="how-desc">Your lawyer will contact you and fight for your rights and compensation.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRACTICE AREA ── -->
+  <section class="practice-section" id="practice">
+    <div class="wrap">
+      <h2 class="section-title fade-up">Practice Area</h2>
+      <p class="section-sub fade-up">We handle a wide range of legal cases</p>
+
+      <div class="practice-grid fade-up">
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M18.92 6.01A1 1 0 0 0 18 5.5H6a1 1 0 0 0-.92.61L3.1 10H2v2h1v7a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h10v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-7h1v-2h-1.1L18.92 6.01ZM6.5 7.5h11l1.45 2.5H5.05L6.5 7.5ZM7 16.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm10 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+          </div>
+          <p>Auto Accident</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4Z"/></svg>
+          </div>
+          <p>Personal Injury</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-7 3a1 1 0 0 1 1 1v2h2a1 1 0 0 1 0 2h-2v2a1 1 0 0 1-2 0v-2H9a1 1 0 0 1 0-2h2V7a1 1 0 0 1 1-1Z"/></svg>
+          </div>
+          <p>Medical Malpractice</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-1V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2ZM7 4h10v2H7V4Zm7 11h-4v-2h4v2Zm0-4h-4v-2h4v2Z"/></svg>
+          </div>
+          <p>Worker's Comp</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <p>Slip &amp; Fall</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1a2 2 0 0 0 2 2v1.93Zm6.9-2.54A2 2 0 0 0 16 15h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V6h2a2 2 0 0 0 2-2v-.41a7.985 7.985 0 0 1 3.9 11.8Z"/></svg>
+          </div>
+          <p>Insurance Claim</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z"/></svg>
+          </div>
+          <p>Wrongful Death</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </div>
+          <p>Property Damage</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+          </div>
+          <p>Traffic Violation</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="pc-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM6 20V4h7v5h5v11H6Z"/></svg>
+          </div>
+          <p>Legal Advice</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECURITY BANNER ── -->
+  <section class="security-section">
+    <div class="wrap">
+      <div class="security-inner">
+
+        <div class="sec-left">
+          <div class="lock-wrap" aria-hidden="true">
+            <div class="r1"></div>
+            <div class="r2"></div>
+            <div class="r3">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sec-text">
+            <h3>Your Information is 100% Secure</h3>
+            <p>We use bank-level encryption to protect your personal and case information.</p>
+          </div>
+        </div>
+
+        <div class="sec-stats">
+          <div class="stat-item">
+            <div class="num">25K</div>
+            <div class="lbl">Cases Submitted</div>
+          </div>
+          <div class="stat-sep" aria-hidden="true"></div>
+          <div class="stat-item">
+            <div class="num">8</div>
+            <div class="lbl">Trusted Lawyers</div>
+          </div>
+          <div class="stat-sep" aria-hidden="true"></div>
+          <div class="stat-item">
+            <div class="num">98%</div>
+            <div class="lbl">Client Satisfaction</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div>
+        <div class="f-brand-name">LAWERSLOG</div>
+        <p class="f-brand-desc">Lawyerslog connects injury victims with top-rated lawyers and helps them get the compensation they deserve.</p>
+        <div class="socials">
+          <!-- Facebook -->
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="social-btn" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98-3.56-.18-6.73-1.89-8.84-4.48-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--footer-bg)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--footer-bg)" stroke-width="1.5"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>How It Works</li>
+          <li>Practice Areas</li>
+          <li>Contact Us</li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Resources</h4>
+        <ul>
+          <li>Blog</li>
+          <li>FAQs</li>
+          <li>Case Process</li>
+          <li>Legal Glossary</li>
+          <li>Support</li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Practice Area</h4>
+        <ul>
+          <li>Auto Accident</li>
+          <li>Personal Injury</li>
+          <li>Medical Malpractice</li>
+          <li>Workers Compensation</li>
+          <li>View All Areas</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">© 2026 Powered by Lawerslog</div>
+  </div>
+</footer>
+
+<!-- ══════════════════ MODAL ══════════════════ -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Choose login type">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <p class="modal-title">Login / Sign Up As</p>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-claimant" id="btnClaimant">Login As a Claimant</button>
+      <button class="modal-btn modal-btn-alt"      id="btnLawyer">Login As a Lawyer</button>
+      <div class="coming-tag" id="lawyerTag">Coming Soon</div>
+      <button class="modal-btn modal-btn-alt"      id="btnAdmin">Login As a Admin</button>
+      <div class="coming-tag" id="adminTag">Coming Soon</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCRIPT ══════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ─ hamburger ─ */
+  var burger    = document.getElementById('burger');
+  var mobileNav = document.getElementById('mobileNav');
+
+  burger.addEventListener('click', function () {
+    var open = mobileNav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  /* close mobile nav on link click */
+  mobileNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileNav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ─ modal ─ */
+  var modal      = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  var lawyerTag  = document.getElementById('lawyerTag');
+  var adminTag   = document.getElementById('adminTag');
+
+  function openModal() {
+    modal.classList.add('active');
+    lawyerTag.classList.remove('show');
+    adminTag.classList.remove('show');
+    /* close mobile nav if open */
+    mobileNav.classList.remove('open');
+    burger.classList.remove('open');
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  /* all data-modal buttons */
+  document.querySelectorAll('[data-modal]').forEach(function (btn) {
+    btn.addEventListener('click', openModal);
+  });
+
+  modalClose.addEventListener('click', closeModal);
+
+  /* backdrop click */
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  /* escape key */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* claimant → redirect */
+  document.getElementById('btnClaimant').addEventListener('click', function () {
+    window.location.href = 'https://claimant.lawyerslog.com';
+  });
+
+  /* lawyer → coming soon */
+  document.getElementById('btnLawyer').addEventListener('click', function () {
+    adminTag.classList.remove('show');
+    lawyerTag.classList.toggle('show');
+  });
+
+  /* admin → coming soon */
+  document.getElementById('btnAdmin').addEventListener('click', function () {
+    lawyerTag.classList.remove('show');
+    adminTag.classList.toggle('show');
+  });
+
+  /* ─ scroll fade-in (IntersectionObserver) ─ */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(function (el) {
+    io.observe(el);
+  });
+
+  /* ─ active nav on scroll ─ */
+  var sections = document.querySelectorAll('section[id], footer[id]');
+  var navLinks = document.querySelectorAll('.main-nav a');
+
+  window.addEventListener('scroll', function () {
+    var scrollY = window.pageYOffset + 120;
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= scrollY && sec.offsetTop + sec.offsetHeight > scrollY) {
+        navLinks.forEach(function (a) { a.classList.remove('active'); });
+        var active = document.querySelector('.main-nav a[href="#' + sec.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
