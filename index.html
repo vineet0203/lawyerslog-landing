@@ -881,8 +881,8 @@
     </nav>
 
     <div class="header-actions">
-      <button class="btn btn-red"  data-modal>Log In</button>
-      <button class="btn btn-outline" data-modal>Sign Up As</button>
+      <button class="btn btn-red"  data-login-modal>Log In</button>
+      <button class="btn btn-outline" data-signup-modal>Sign Up As</button>
     </div>
 
     <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
@@ -900,8 +900,8 @@
   <a href="#footer">Resources</a>
   <a href="#footer">Contact Us</a>
   <div class="mobile-nav-btns">
-    <button class="btn btn-red"    data-modal>Log In</button>
-    <button class="btn btn-outline" data-modal>Sign Up As</button>
+    <button class="btn btn-red"    data-login-modal>Log In</button>
+    <button class="btn btn-outline" data-signup-modal>Sign Up As</button>
   </div>
 </div>
 
@@ -1286,6 +1286,16 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="signupModal" role="dialog" aria-modal="true" aria-label="Choose sign up type">
+  <div class="modal-box">
+    <button class="modal-close" id="signupModalClose" aria-label="Close">✕</button>
+    <p class="modal-title">Sign Up As</p>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-claimant" id="btnSignupClaimant">Sign Up as Claimant</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════════ SCRIPT ══════════════════ -->
 <script>
 (function () {
@@ -1313,6 +1323,8 @@
   /* ─ modal ─ */
   var modal      = document.getElementById('modal');
   var modalClose = document.getElementById('modalClose');
+  var signupModal = document.getElementById('signupModal');
+  var signupModalClose = document.getElementById('signupModalClose');
   var lawyerTag  = document.getElementById('lawyerTag');
   var adminTag   = document.getElementById('adminTag');
 
@@ -1329,21 +1341,45 @@
     modal.classList.remove('active');
   }
 
-  /* all data-modal buttons */
-  document.querySelectorAll('[data-modal]').forEach(function (btn) {
+  function openSignupModal() {
+    signupModal.classList.add('active');
+    /* close mobile nav if open */
+    mobileNav.classList.remove('open');
+    burger.classList.remove('open');
+  }
+
+  function closeSignupModal() {
+    signupModal.classList.remove('active');
+  }
+
+  /* login modal buttons */
+  document.querySelectorAll('[data-login-modal]').forEach(function (btn) {
     btn.addEventListener('click', openModal);
   });
 
+  /* signup modal buttons */
+  document.querySelectorAll('[data-signup-modal]').forEach(function (btn) {
+    btn.addEventListener('click', openSignupModal);
+  });
+
   modalClose.addEventListener('click', closeModal);
+  signupModalClose.addEventListener('click', closeSignupModal);
 
   /* backdrop click */
   modal.addEventListener('click', function (e) {
     if (e.target === modal) closeModal();
   });
 
+  signupModal.addEventListener('click', function (e) {
+    if (e.target === signupModal) closeSignupModal();
+  });
+
   /* escape key */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeSignupModal();
+    }
   });
 
   /* claimant → redirect */
@@ -1361,6 +1397,13 @@
   document.getElementById('btnAdmin').addEventListener('click', function () {
     lawyerTag.classList.remove('show');
     adminTag.classList.toggle('show');
+  });
+
+  document.getElementById('btnSignupClaimant').addEventListener('click', function () {
+    var isDevHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    window.location.href = isDevHost
+      ? 'http://localhost:5173/signup'
+      : 'https://claimant.lawyerslog.com/signup';
   });
 
   /* ─ scroll fade-in (IntersectionObserver) ─ */
